@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlock video</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 20% 10%,#5b2bd9,transparent 55%),radial-gradient(circle at 90% 90%,#d9366f,transparent 50%),#0e0b1e}
+main{width:100%;max-width:360px;text-align:center;padding:32px 22px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.icon{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;display:grid;place-content:center;font-size:44px;background:linear-gradient(135deg,#ffb347,#ff4d8d);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 34px #ff4d8d}}
+h1{margin:0 0 8px;font-size:1.6rem}
+p{margin:0 0 22px;opacity:.85}
+button{width:100%;font:inherit;font-weight:700;padding:16px;border:0;border-radius:999px;color:#fff;background:linear-gradient(90deg,#ff4d8d,#7b4dff)}
+button:disabled{opacity:.5}
+a{display:block;margin-top:14px;padding:13px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div class="icon">🎬</div>
+<h1>🔓 Unlock this video</h1>
+<p id="hali">Open the ad, then wait 15 seconds.</p>
+<button id="btn">Open ad</button>
+<a id="channel" href="https://t.me/+zO1v-pdqlxUyZjU0">📢 Join our channel</a>
+</main>
+<script>
+const AD_LINK = "https://uplcm.com/4/12485160";
+const SEKUNDE = 15;   // muda wa kusubiri
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+document.getElementById("channel").onclick = (e) => {
+  e.preventDefault();
+  tg.openTelegramLink(e.currentTarget.href);
+};
+const btn = document.getElementById("btn");
+const hali = document.getElementById("hali");
+let mwisho = 0, tayari = false;
+btn.onclick = () => {
+  if (tayari) { tg.sendData("tangazo_limeisha"); return; }
+  tg.openLink(AD_LINK);
+  mwisho = Date.now() + SEKUNDE * 1000;
+  btn.disabled = true;
+  const saa = setInterval(() => {
+    const baki = Math.ceil((mwisho - Date.now()) / 1000);
+    if (baki > 0) { hali.textContent = "Please wait " + baki + " seconds..."; return; }
+    clearInterval(saa);
+    tayari = true;
+    btn.disabled = false;
+    btn.textContent = "Get video";
+    hali.textContent = "Your video is ready.";
+  }, 500);
+};
+</script>
+</body>
+</html>
