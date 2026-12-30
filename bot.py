@@ -26,6 +26,9 @@ async def help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         text += "\n\nAdmin:\nSend a video to set it\n/stats\n/broadcast your message"
     await update.message.reply_text(text)
 
+async def my_id(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(f"Your ID: {update.effective_user.id}")
+
 async def stats(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.effective_user.id != ADMIN_ID:
         return
@@ -132,6 +135,7 @@ threading.Thread(target=HTTPServer(("0.0.0.0", port), Afya).serve_forever, daemo
 app = Application.builder().token(TOKEN).post_init(rejesha).build()
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("help", help_cmd))
+app.add_handler(CommandHandler("id", my_id))
 app.add_handler(CommandHandler("stats", stats))
 app.add_handler(CommandHandler("broadcast", broadcast))
 app.add_handler(ChatJoinRequestHandler(karibisha))
